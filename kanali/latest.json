@@ -1,0 +1,16 @@
+{
+ "app": "zenit-rezidence",
+ "version": "2026.12.13.4",
+ "notes": "Ecje FPV brenda banesave, dron, fabrika e videove dhe kinema Blender në studio. Paneli me fjalëkalim dhe butonat e dritares vijnë me programin e ri 2026.12.13.3.",
+ "created": "2026-12-13T20:19:41.027Z",
+ "delta": {
+  "file": "zenit-2026.12.13.4-d.zenit.enc",
+  "size": 2827234,
+  "sha256": "83efa81459f5333f19afd55b010bff188b438f326bcc97a1254ee379c298ebdd"
+ },
+ "full": {
+  "file": "zenit-2026.12.13.4.zenit.enc",
+  "size": 166611991,
+  "sha256": "508caeec608e11447e2772f0a466903bd704ca36f0fe110929009906530477a9"
+ }
+}
