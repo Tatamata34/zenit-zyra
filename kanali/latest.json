@@ -1,16 +1,16 @@
 {
  "app": "zenit-rezidence",
- "version": "2026.12.14.4",
- "notes": "Programi kërkon përditësim sapo hapet dhe pyet: Po / Jo. Asfalti para objektit lidhet njësoj me rrugët përreth.",
- "created": "2026-12-14T18:36:01.916Z",
+ "version": "2026.12.14.5",
+ "notes": "Asfalt edhe në ishullin te rrethrrotullimi, pa bar që del në rrugë; drita mbetet normale kur hyn në kat dhe në banesë.",
+ "created": "2026-12-14T19:45:40.799Z",
  "delta": {
-  "file": "zenit-2026.12.14.4-d.zenit.enc",
-  "size": 93318834,
-  "sha256": "c6fabb27ab856a82098ddbaca2d21930d23e61435b4bbe53e28217fecf4132c5"
+  "file": "zenit-2026.12.14.5-d.zenit.enc",
+  "size": 93320179,
+  "sha256": "65d43394c446ec0fc4bbb3dcbf4d85cbcff3810b1f56fc7f9434551482e7a8e9"
  },
  "full": {
-  "file": "zenit-2026.12.14.4.zenit.enc",
-  "size": 143555029,
-  "sha256": "71cce1607ff2be2df695a8bbd1ce9cbe2f2a1d38aab2693f6b3dd6277962834d"
+  "file": "zenit-2026.12.14.5.zenit.enc",
+  "size": 143556375,
+  "sha256": "d5f888dcc9898196406fce62d601116e1bf1171ab5c03be0eb172349a0d14341"
  }
 }
