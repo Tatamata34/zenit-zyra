@@ -1,16 +1,16 @@
 {
  "app": "zenit-rezidence",
- "version": "2026.12.14.2",
- "notes": "Katet dhe banesat shfaqen në ambientin real pa sfond të kaltër; vijat e bardha të rrugëve tani shihen qartë.",
- "created": "2026-12-14T08:28:56.400Z",
+ "version": "2026.12.14.3",
+ "notes": "Fotot 360 të banesave k2_B5 dhe k2_B6 u rirenderuan dhe u balancuan si të tjerat.",
+ "created": "2026-12-14T11:13:17.644Z",
  "delta": {
-  "file": "zenit-2026.12.14.2-d.zenit.enc",
-  "size": 93176901,
-  "sha256": "ae5e8ac58c96762d8882c1079f9e5864c44e195e1177cbf910c0aba447516f0b"
+  "file": "zenit-2026.12.14.3-d.zenit.enc",
+  "size": 93233356,
+  "sha256": "878ecd169113495d25acfba29f1a198a14070dbc6bb037bb9b585e6bbaec899c"
  },
  "full": {
-  "file": "zenit-2026.12.14.2.zenit.enc",
-  "size": 143413095,
-  "sha256": "953318006f61b697039e0fe9c0d769a2e400281a6d8189635768a7409e017837"
+  "file": "zenit-2026.12.14.3.zenit.enc",
+  "size": 143469549,
+  "sha256": "c37c0a9264cbc3a1fccaf6a5a2b1a43082140c25ff06c485528c2973d03c2d4f"
  }
 }
