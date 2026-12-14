@@ -1,16 +1,16 @@
 {
  "app": "zenit-rezidence",
- "version": "2026.12.14.1",
- "notes": "Video vertikale pa ngushtim, kalime të buta pa ngjyrë të kaltër, drita e balancuar në fotot 360, asfalt real me vija të bardha, pemët dhe dritat jashtë trotuarit dhe parkingjeve.",
- "created": "2026-12-14T01:05:58.158Z",
+ "version": "2026.12.14.2",
+ "notes": "Katet dhe banesat shfaqen në ambientin real pa sfond të kaltër; vijat e bardha të rrugëve tani shihen qartë.",
+ "created": "2026-12-14T08:28:56.400Z",
  "delta": {
-  "file": "zenit-2026.12.14.1-d.zenit.enc",
-  "size": 93175962,
-  "sha256": "39acde3ad065df463cb83fbc82553ce0e6c37618e4404da3dae71441bb8b2f1b"
+  "file": "zenit-2026.12.14.2-d.zenit.enc",
+  "size": 93176901,
+  "sha256": "ae5e8ac58c96762d8882c1079f9e5864c44e195e1177cbf910c0aba447516f0b"
  },
  "full": {
-  "file": "zenit-2026.12.14.1.zenit.enc",
-  "size": 143412157,
-  "sha256": "b17b1da76cc98edd9f816190bfd70afeab425cc0b2c75049b2a6df5c33f3286c"
+  "file": "zenit-2026.12.14.2.zenit.enc",
+  "size": 143413095,
+  "sha256": "953318006f61b697039e0fe9c0d769a2e400281a6d8189635768a7409e017837"
  }
 }
