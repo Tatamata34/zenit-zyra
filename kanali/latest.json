@@ -1,16 +1,16 @@
 {
  "app": "zenit-rezidence",
- "version": "2026.12.14.5",
- "notes": "Asfalt edhe në ishullin te rrethrrotullimi, pa bar që del në rrugë; drita mbetet normale kur hyn në kat dhe në banesë.",
- "created": "2026-12-14T19:45:40.799Z",
+ "version": "2026.12.14.6",
+ "notes": "Drita në kate dhe banesa më e butë (pa mure të zbardhura)",
+ "created": "2026-12-19T04:15:40.874Z",
  "delta": {
-  "file": "zenit-2026.12.14.5-d.zenit.enc",
-  "size": 93320179,
-  "sha256": "65d43394c446ec0fc4bbb3dcbf4d85cbcff3810b1f56fc7f9434551482e7a8e9"
+  "file": "zenit-2026.12.14.6-d.zenit.enc",
+  "size": 93524516,
+  "sha256": "6f84b93b5e298898852bcc56aa56da61476b01b74f716d87fe95689805794189"
  },
  "full": {
-  "file": "zenit-2026.12.14.5.zenit.enc",
-  "size": 143556375,
-  "sha256": "d5f888dcc9898196406fce62d601116e1bf1171ab5c03be0eb172349a0d14341"
+  "file": "zenit-2026.12.14.6.zenit.enc",
+  "size": 143760711,
+  "sha256": "47244f3b5a7d7134dcec8d11e631575227e437be991fcc70e95dbccbeaac8ee4"
  }
 }
