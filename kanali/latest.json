@@ -1,16 +1,16 @@
 {
  "app": "zenit-rezidence",
- "version": "2026.12.14.8",
- "notes": "Video e re e banesës (~30 s): dron, hyrja në banesë, pastaj dhomë pas dhome; drita më e butë; pa errësirë gjatë fluturimit",
- "created": "2026-12-19T05:13:32.203Z",
+ "version": "2026.12.20.1",
+ "notes": "Më e rrjedhshme: cilësia automatike, pa ngrirje në hyrjen e kateve, programi hapet shumë më shpejt",
+ "created": "2026-12-20T01:14:02.373Z",
  "delta": {
-  "file": "zenit-2026.12.14.8-d.zenit.enc",
-  "size": 93525842,
-  "sha256": "b2e5a08cdf2bb6160f884fe13d98e52e9634e9c5d182983692cc8869d27122fb"
+  "file": "zenit-2026.12.20.1-d.zenit.enc",
+  "size": 93327918,
+  "sha256": "e180da91dbc56542147e328cd1c65cf2a7510f8b4f1349891e45c9264c36eabb"
  },
  "full": {
-  "file": "zenit-2026.12.14.8.zenit.enc",
-  "size": 143762035,
-  "sha256": "af0c1d1f1480a5f8824258a1c1335557d9cef12ecb0691feba4c9bf7c21309c5"
+  "file": "zenit-2026.12.20.1.zenit.enc",
+  "size": 143564111,
+  "sha256": "534661d67023e0cac3430e4dd01742652cd3f31bd6db9596ad2a833d008299f4"
  }
 }
