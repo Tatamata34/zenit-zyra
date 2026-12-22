@@ -48,3 +48,5 @@ const srv=http.createServer((req,res)=>{try{
   }
 }catch(err){try{res.writeHead(500);res.end('err');}catch(e){}}});
 srv.listen(port,()=>console.log('zenit web + status api on '+port));
+// graceful shutdown: when Railway app-sleep/redeploy sends SIGTERM, exit 0 (no false "crash" email)
+for(const sig of ['SIGTERM','SIGINT'])process.on(sig,()=>{try{srv.close(()=>process.exit(0));setTimeout(()=>process.exit(0),3000).unref();}catch(e){process.exit(0);}});
