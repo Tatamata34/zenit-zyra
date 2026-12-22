@@ -18,7 +18,7 @@ let statsDirty=false;
 function flushStats(){ if(!statsDirty)return; statsDirty=false; try{ fs.mkdirSync(DATA,{recursive:true}); fs.writeFileSync(STATS,JSON.stringify(stats)); }catch(e){} }
 function today(){ return new Date().toISOString().slice(0,10); }
 function clientIP(req){ const xf=(req.headers['x-forwarded-for']||'').split(',')[0].trim(); return (xf||req.socket.remoteAddress||'').replace(/^::ffff:/,'') || '?'; }
-function ipRec(ip){ let r=stats.ips[ip]; if(!r){ r=stats.ips[ip]={v:0,last:'',apts:{}}; const ks=Object.keys(stats.ips); if(ks.length>3000){ ks.sort((a,b)=>(stats.ips[a].last<stats.ips[b].last?-1:1)); for(const k of ks.slice(0,ks.length-3000)) delete stats.ips[k]; } geoLookup(ip,r); } return r; }
+function ipRec(ip){ let r=stats.ips[ip]; if(!r){ r=stats.ips[ip]={v:0,last:'',apts:{}}; const ks=Object.keys(stats.ips); if(ks.length>3000){ ks.sort((a,b)=>(stats.ips[a].last<stats.ips[b].last?-1:1)); for(const k of ks.slice(0,ks.length-3000)) delete stats.ips[k]; } } geoLookup(ip,r); return r; }
 function geoLookup(ip,rec){ // one lookup per IP: country + city for the owner's stats (diaspora targeting)
   if(rec.geo||!ip||/^(10\.|127\.|192\.168\.|::1|\?|172\.(1[6-9]|2\d|3[01])\.)/.test(ip))return; rec.geo=1;
   try{ const req=https.get('https://ipwho.is/'+encodeURIComponent(ip),{timeout:5000},(res)=>{ let b=''; res.on('data',c=>{b+=c; if(b.length>8000)req.destroy();}); res.on('end',()=>{ try{ const j=JSON.parse(b); if(j&&j.success){ rec.cc=j.country||''; rec.city=j.city||''; statsDirty=true; } }catch(e){} }); }); req.on('error',()=>{}); req.on('timeout',()=>req.destroy()); }catch(e){}
