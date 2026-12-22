@@ -63,7 +63,7 @@ const srv=http.createServer((req,res)=>{try{
   }
   // ---- stats JSON (owner only, needs the key) ----
   if(u==='/api/stats'){
-    res.setHeader('Cache-Control','no-store'); const q=req.url.split('?')[1]||''; const m=/(?:^|&)key=([^&]+)/.exec(q);
+    res.setHeader('Cache-Control','no-store'); res.setHeader('Access-Control-Allow-Origin','*'); const q=req.url.split('?')[1]||''; const m=/(?:^|&)key=([^&]+)/.exec(q);
     if(!m || !statsAuth(decodeURIComponent(m[1]))){ res.writeHead(401); return res.end('{"ok":false}'); }
     const apts={}; for(const id of Object.keys(stats.apts).sort((a,b)=>stats.apts[b]-stats.apts[a])) apts[id]={t:stats.apts[id],u:aptUnique(id)};
     const countries={}; for(const ip in stats.ips){ const c=stats.ips[ip].cc; if(c) countries[c]=(countries[c]||0)+1; }
