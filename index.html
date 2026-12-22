@@ -30,7 +30,7 @@
 <script src="offline/qrcode.js"></script>
 <script src="offline/shim.js"></script>
 <link rel="preload" as="image" href="media/hero_wide.jpg" media="(max-aspect-ratio: 9/10)">
-<link rel="modulepreload" href="app.js?v=o2112j">
+<link rel="modulepreload" href="app.js?v=o2112k">
 <link rel="modulepreload" href="i18n.js?v=lux0812b">
 <link rel="preload" href="data/units.json" as="fetch" crossorigin>
 <link rel="preload" href="data/hero_floors.json?v=0812" as="fetch" crossorigin>
@@ -955,6 +955,27 @@ body.exopen .cmpbar{top:76px}
   </section>
 </div></div>
 <script>(function(){var d=document.getElementById("dawn");if(!d)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){d.remove();return;}requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add("go");});});setTimeout(function(){d&&d.remove();},3000);})();</script>
-<script type="module" src="app.js?v=o2112j"></script>
+<script>/* user 22.12: udhezues i vogel heren e pare (3 gjuhe), vetem nje here, jo kur hapet me link direkt te nje banese */
+(function(){try{
+  if(location.hash||localStorage.getItem('zr-guide-v1'))return;
+  var L=(localStorage.getItem('zr-lang')||'sq').slice(0,2);
+  var T={sq:{t:'Si të lëvizësh',s:['Kliko një kat','Zgjidh banesën','Shëtit brenda në 3D'],b:'E kuptova'},
+         en:{t:'How to explore',s:['Click a floor','Pick an apartment','Walk inside in 3D'],b:'Got it'},
+         de:{t:'So funktioniert’s',s:['Etage anklicken','Wohnung wählen','In 3D hineingehen'],b:'Verstanden'}}[L]||null;
+  if(!T)T={t:'Si të lëvizësh',s:['Kliko një kat','Zgjidh banesën','Shëtit brenda në 3D'],b:'E kuptova'};
+  var css='#zrg{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(6,10,18,.55);backdrop-filter:blur(3px);opacity:0;transition:opacity .35s;font-family:system-ui,Arial}#zrg.on{opacity:1}#zrg .c{background:#131a28;color:#eef2f8;border:1px solid #27344d;border-radius:18px;max-width:330px;width:86%;padding:22px 20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5);transform:translateY(10px);transition:transform .35s}#zrg.on .c{transform:none}#zrg h3{margin:0 0 14px;font-size:18px}#zrg ol{margin:0;padding:0;list-style:none}#zrg li{display:flex;align-items:center;gap:12px;margin:11px 0;font-size:15px}#zrg i{flex:none;width:28px;height:28px;border-radius:50%;background:#2a3a5c;color:#cdd9ee;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}#zrg button{margin-top:18px;width:100%;border:0;border-radius:12px;background:#5a78c8;color:#fff;font-size:15px;font-weight:600;padding:12px;cursor:pointer}';
+  var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+  var g=document.createElement('div');g.id='zrg';
+  g.innerHTML='<div class="c"><h3></h3><ol></ol><button></button></div>';
+  g.querySelector('h3').textContent=T.t;
+  g.querySelector('button').textContent=T.b;
+  g.querySelector('ol').innerHTML=T.s.map(function(x,i){return '<li><i>'+(i+1)+'</i><span></span></li>';}).join('');
+  g.querySelectorAll('ol span').forEach(function(sp,i){sp.textContent=T.s[i];});
+  function close(){localStorage.setItem('zr-guide-v1','1');g.classList.remove('on');setTimeout(function(){g.remove();},400);}
+  g.querySelector('button').addEventListener('click',close);
+  g.addEventListener('click',function(e){if(e.target===g)close();});
+  setTimeout(function(){document.body.appendChild(g);requestAnimationFrame(function(){g.classList.add('on');});},2600);
+}catch(e){}})();</script>
+<script type="module" src="app.js?v=o2112k"></script>
 </body>
 </html>
