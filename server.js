@@ -1,12 +1,23 @@
 const http=require('http'),fs=require('fs'),p=require('path'),zlib=require('zlib');
 const root=__dirname, port=process.env.PORT||3000, KEY=process.env.SYNC_KEY||'';
 const DATA='/data', STATUS=p.join(DATA,'status.json');
-const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript;charset=utf-8','.mjs':'text/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.json':'application/json;charset=utf-8','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.wasm':'application/wasm','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.ttf':'font/ttf','.mp4':'video/mp4','.ico':'image/x-icon','.map':'application/json'};
+const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript;charset=utf-8','.mjs':'text/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.json':'application/json;charset=utf-8','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.wasm':'application/wasm','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.ttf':'font/ttf','.mp4':'video/mp4','.ico':'image/x-icon','.map':'application/json','.webmanifest':'application/manifest+json;charset=utf-8'};
 const COMPRESS=new Set(['.html','.js','.mjs','.css','.json','.svg','.map','.wasm']);
 const cache=new Map();
 function pickEnc(h){h=h||'';if(/\bbr\b/.test(h))return'br';if(/\bgzip\b/.test(h))return'gzip';return null;}
 const OK={free:1,res:1,sold:1};
 function readStatus(){ try{ return JSON.parse(fs.readFileSync(STATUS,'utf8')); }catch(e){ return {units:{},updated:0}; } }
+// ---- visit statistics (private, no cookies, no personal data) ----
+const STATS=p.join(DATA,'stats.json');
+let stats; try{ stats=JSON.parse(fs.readFileSync(STATS,'utf8')); }catch(e){ stats=null; }
+if(!stats||typeof stats!=='object') stats={visits:0,days:{},apts:{},since:Date.now()};
+stats.days=stats.days||{}; stats.apts=stats.apts||{};
+let statsDirty=false;
+function flushStats(){ if(!statsDirty)return; statsDirty=false; try{ fs.mkdirSync(DATA,{recursive:true}); fs.writeFileSync(STATS,JSON.stringify(stats)); }catch(e){} }
+function today(){ return new Date().toISOString().slice(0,10); }
+function bumpVisit(){ stats.visits=(stats.visits||0)+1; const d=today(); stats.days[d]=(stats.days[d]||0)+1; const keys=Object.keys(stats.days); if(keys.length>400){ keys.sort(); for(const k of keys.slice(0,keys.length-400)) delete stats.days[k]; } statsDirty=true; }
+function bumpApt(id){ if(!/^[A-Za-z0-9._-]{1,16}$/.test(id))return; stats.apts[id]=(stats.apts[id]||0)+1; statsDirty=true; }
+setInterval(flushStats,20000).unref();
 
 const srv=http.createServer((req,res)=>{try{
   let u=decodeURIComponent(req.url.split('?')[0]);
@@ -30,8 +41,28 @@ const srv=http.createServer((req,res)=>{try{
     }
     res.writeHead(405); return res.end('{"ok":false}');
   }
+  // ---- track an apartment view (beacon from the web, fire-and-forget) ----
+  if(u==='/api/track'){
+    res.setHeader('Access-Control-Allow-Origin','*'); res.setHeader('Cache-Control','no-store');
+    const q=req.url.split('?')[1]||''; const m=/(?:^|&)a=([^&]+)/.exec(q); if(m){ try{ bumpApt(decodeURIComponent(m[1])); }catch(e){} }
+    res.writeHead(204); return res.end();
+  }
+  // ---- stats JSON (owner only, needs the key) ----
+  if(u==='/api/stats'){
+    res.setHeader('Cache-Control','no-store'); const q=req.url.split('?')[1]||''; const m=/(?:^|&)key=([^&]+)/.exec(q);
+    if(!KEY || !m || decodeURIComponent(m[1])!==KEY){ res.writeHead(401); return res.end('{"ok":false}'); }
+    const top=Object.entries(stats.apts).sort((a,b)=>b[1]-a[1]);
+    res.writeHead(200,{'Content-Type':'application/json;charset=utf-8'});
+    return res.end(JSON.stringify({visits:stats.visits||0,since:stats.since,days:stats.days,apts:Object.fromEntries(top)}));
+  }
+  // ---- stats page (owner opens /stats?key=...) ----
+  if(u==='/stats'){
+    res.writeHead(200,{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'});
+    return res.end('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Statistika · Zenit</title><style>body{font-family:system-ui,Arial;margin:0;background:#0e1420;color:#eef2f8}h1{font-size:18px;padding:16px 18px;margin:0;background:#131a28}.w{padding:16px 18px;max-width:720px;margin:auto}.big{font-size:40px;font-weight:700}.m{color:#9fb0c8;font-size:13px}table{width:100%;border-collapse:collapse;margin-top:10px}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid #223049;font-size:14px}th{color:#9fb0c8;font-weight:600}.bar{height:7px;background:#5a78c8;border-radius:4px}.err{color:#ff8080}</style><div class=w><h1>Statistika · Zenit Rezidence</h1><div id=o class=m>Duke ngarkuar…</div></div><script>(function(){var k=new URLSearchParams(location.search).get("key");var o=document.getElementById("o");if(!k){o.innerHTML="<span class=err>Mungon \\u00e7el\\u00e7si. Hape: /stats?key=...</span>";return;}fetch("api/stats?key="+encodeURIComponent(k),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var days=d.days||{};var ks=Object.keys(days).sort().slice(-14);var apts=d.apts||{};var max=1;for(var a in apts)if(apts[a]>max)max=apts[a];var h="<div class=big>"+(d.visits||0)+"</div><div class=m>vizita gjithsej qysh nga "+new Date(d.since).toLocaleDateString("sq")+"</div>";h+="<table><tr><th>Dita</th><th>Vizita</th></tr>";ks.reverse().forEach(function(x){h+="<tr><td>"+x+"</td><td>"+days[x]+"</td></tr>"});h+="</table>";var ae=Object.entries(apts);if(ae.length){h+="<table><tr><th>Banesa / nj\\u00e9sia</th><th>Shikime</th></tr>";ae.slice(0,30).forEach(function(e){h+="<tr><td>"+e[0]+"</td><td><div class=bar style=\\"width:"+Math.round(e[1]/max*180)+"px\\"></div>"+e[1]+"</td></tr>"});h+="</table>"}o.innerHTML=h}).catch(function(){o.innerHTML="<span class=err>\\u00c7el\\u00e7si gabim ose s\\u2019ka t\\u00eb dh\\u00ebna.</span>"})})();</script>');
+  }
   // ---- static files ----
   if(u==='/'||u==='')u='/index.html';
+  if(u==='/index.html') bumpVisit();
   let fp=p.normalize(p.join(root,u)); if(!fp.startsWith(root)){res.writeHead(403);return res.end('no');}
   fs.stat(fp,(e,st)=>{ if(e||!st.isFile()){ if(p.extname(fp)){res.writeHead(404);return res.end('404');} fp=p.join(root,'index.html'); return fs.stat(fp,()=>serve(fp)); } serve(fp,st); });
   function serve(f){
@@ -49,4 +80,4 @@ const srv=http.createServer((req,res)=>{try{
 }catch(err){try{res.writeHead(500);res.end('err');}catch(e){}}});
 srv.listen(port,()=>console.log('zenit web + status api on '+port));
 // graceful shutdown: when Railway app-sleep/redeploy sends SIGTERM, exit 0 (no false "crash" email)
-for(const sig of ['SIGTERM','SIGINT'])process.on(sig,()=>{try{srv.close(()=>process.exit(0));setTimeout(()=>process.exit(0),3000).unref();}catch(e){process.exit(0);}});
+for(const sig of ['SIGTERM','SIGINT'])process.on(sig,()=>{try{flushStats();srv.close(()=>process.exit(0));setTimeout(()=>process.exit(0),3000).unref();}catch(e){process.exit(0);}});
