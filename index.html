@@ -30,7 +30,7 @@
 <script src="offline/qrcode.js"></script>
 <script src="offline/shim.js"></script>
 <link rel="preload" as="image" href="media/hero_wide.jpg" media="(max-aspect-ratio: 9/10)">
-<link rel="modulepreload" href="app.js?v=o2112m">
+<link rel="modulepreload" href="app.js?v=o2112n">
 <link rel="modulepreload" href="i18n.js?v=lux0812b">
 <link rel="preload" href="data/units.json" as="fetch" crossorigin>
 <link rel="preload" href="data/hero_floors.json?v=0812" as="fetch" crossorigin>
@@ -736,7 +736,7 @@ body.exopen .cmpbar{top:76px}
     <div class="stage-in" id="stageIn">
       <img id="heroWide" alt="" aria-hidden="true" decoding="async" hidden>
       <picture><source media="(max-aspect-ratio: 9/10)" srcset="img/hero_p.jpg?v=2112b"><img id="heroImg" src="img/hero.jpg?v=2112b" alt="Zenit Rezidence, pamje nga rruga" width="1920" height="1080"></picture>
-      <script>/* user 22.12: gjate sezonit festiv (deri 31 jan 2027) pamja e pare hapet me bore */(function(){try{ if(Date.now()<Date.parse('2027-02-01T00:00:00')){ var im=document.getElementById('heroImg'); if(im && matchMedia('(min-aspect-ratio: 9/10)').matches){ im.src='img/hero_winter.jpg?v=2112w'; } } }catch(e){} })();</script>
+      <script>/* user 22.12: gjate sezonit festiv (deri 31 jan 2027) pamja e pare hapet me bore */(function(){try{ if(Date.now()<Date.parse('2027-02-01T00:00:00')){ var im=document.getElementById('heroImg'); var s=im&&im.parentNode&&im.parentNode.querySelector('source'); if(matchMedia('(min-aspect-ratio: 9/10)').matches){ if(im) im.src='img/hero_winter.jpg?v=2112w'; } else { if(s) s.srcset='img/hero_p_winter.jpg?v=2112w'; if(im) im.src='img/hero_p_winter.jpg?v=2112w'; } } }catch(e){} })();</script>
       <video id="heroLive" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video>
       <svg id="ov" viewBox="0 0 1920 1080" aria-label="Katet e Objektit 1"></svg>
     </div>
@@ -977,6 +977,6 @@ body.exopen .cmpbar{top:76px}
   g.addEventListener('click',function(e){if(e.target===g)close();});
   setTimeout(function(){document.body.appendChild(g);requestAnimationFrame(function(){g.classList.add('on');});},2600);
 }catch(e){}})();</script>
-<script type="module" src="app.js?v=o2112m"></script>
+<script type="module" src="app.js?v=o2112n"></script>
 </body>
 </html>
