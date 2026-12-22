@@ -736,6 +736,7 @@ body.exopen .cmpbar{top:76px}
     <div class="stage-in" id="stageIn">
       <img id="heroWide" alt="" aria-hidden="true" decoding="async" hidden>
       <picture><source media="(max-aspect-ratio: 9/10)" srcset="img/hero_p.jpg?v=2112b"><img id="heroImg" src="img/hero.jpg?v=2112b" alt="Zenit Rezidence, pamje nga rruga" width="1920" height="1080"></picture>
+      <script>/* user 22.12: gjate sezonit festiv (deri 31 jan 2027) pamja e pare hapet me bore */(function(){try{ if(Date.now()<Date.parse('2027-02-01T00:00:00')){ var im=document.getElementById('heroImg'); if(im && matchMedia('(min-aspect-ratio: 9/10)').matches){ im.src='img/hero_winter.jpg?v=2112w'; } } }catch(e){} })();</script>
       <video id="heroLive" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video>
       <svg id="ov" viewBox="0 0 1920 1080" aria-label="Katet e Objektit 1"></svg>
     </div>
