@@ -1,5 +1,7 @@
 const http=require('http'),fs=require('fs'),p=require('path'),zlib=require('zlib');
 const root=__dirname, port=process.env.PORT||3000, KEY=process.env.SYNC_KEY||'';
+const STATS_KEY=process.env.STATS_KEY||'';
+function statsAuth(k){ return !!k && ((KEY&&k===KEY)||(STATS_KEY&&k===STATS_KEY)); }
 const DATA='/data', STATUS=p.join(DATA,'status.json');
 const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript;charset=utf-8','.mjs':'text/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.json':'application/json;charset=utf-8','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.wasm':'application/wasm','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.ttf':'font/ttf','.mp4':'video/mp4','.ico':'image/x-icon','.map':'application/json','.webmanifest':'application/manifest+json;charset=utf-8'};
 const COMPRESS=new Set(['.html','.js','.mjs','.css','.json','.svg','.map','.wasm']);
@@ -50,7 +52,7 @@ const srv=http.createServer((req,res)=>{try{
   // ---- stats JSON (owner only, needs the key) ----
   if(u==='/api/stats'){
     res.setHeader('Cache-Control','no-store'); const q=req.url.split('?')[1]||''; const m=/(?:^|&)key=([^&]+)/.exec(q);
-    if(!KEY || !m || decodeURIComponent(m[1])!==KEY){ res.writeHead(401); return res.end('{"ok":false}'); }
+    if(!m || !statsAuth(decodeURIComponent(m[1]))){ res.writeHead(401); return res.end('{"ok":false}'); }
     const top=Object.entries(stats.apts).sort((a,b)=>b[1]-a[1]);
     res.writeHead(200,{'Content-Type':'application/json;charset=utf-8'});
     return res.end(JSON.stringify({visits:stats.visits||0,since:stats.since,days:stats.days,apts:Object.fromEntries(top)}));
