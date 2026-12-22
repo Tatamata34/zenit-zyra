@@ -9,7 +9,7 @@
 <script src="offline/qrcode.js"></script>
 <script src="offline/shim.js"></script>
 <link rel="preload" as="image" href="media/hero_wide.jpg" media="(max-aspect-ratio: 9/10)">
-<link rel="modulepreload" href="app.js?v=o2112b">
+<link rel="modulepreload" href="app.js?v=o2112c">
 <link rel="modulepreload" href="i18n.js?v=lux0812b">
 <link rel="preload" href="data/units.json" as="fetch" crossorigin>
 <link rel="preload" href="data/hero_floors.json?v=0812" as="fetch" crossorigin>
@@ -689,8 +689,14 @@ body.exopen .cmpbar{top:76px}
 }
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/","mediabunny":"./vendor/mediabunny.min.mjs"}}</script>
+<style>
+#dawn{position:fixed;inset:0;z-index:99998;pointer-events:none;background:radial-gradient(130% 120% at 50% 8%,#0b1838 0%,#060a1c 72%);opacity:1;transition:opacity 2.6s ease}
+#dawn.go{opacity:0}
+@media (prefers-reduced-motion: reduce){#dawn{display:none}}
+</style>
 </head>
 <body>
+<div id="dawn" aria-hidden="true"></div>
 <div class="splash" id="splash" aria-hidden="true"><div class="sl"><svg viewBox="0 0 212 42"><path d="M2 1h31v6.5L12.2 33.5H212V40H0v-6.5L20.8 7.5H2z"/><text x="37" y="28.5" fill="#fff" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="21" textLength="173" lengthAdjust="spacingAndGlyphs">ENIT REZIDENCE</text></svg><small>Malishevë</small></div></div>
 <header class="top" id="top">
   <a class="logo" href="#tower" aria-label="Zenit Rezidence">
@@ -927,6 +933,7 @@ body.exopen .cmpbar{top:76px}
   <div class="audl" id="audList"></div>
   </section>
 </div></div>
-<script type="module" src="app.js?v=o2112b"></script>
+<script>(function(){var d=document.getElementById("dawn");if(!d)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){d.remove();return;}requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add("go");});});setTimeout(function(){d&&d.remove();},3000);})();</script>
+<script type="module" src="app.js?v=o2112c"></script>
 </body>
 </html>
