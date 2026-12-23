@@ -29,10 +29,12 @@
 <link rel="stylesheet" href="offline/fonts.css">
 <script src="offline/qrcode.js"></script>
 <script src="offline/shim.js"></script>
-<script>/* user 22.12: deri me 31 janar 2027 pamja e pare eshte dimerore (bore + bredh), ne telefon, kompjuter dhe program; nga 1 shkurti kthehet vetvetiu vera */
+<script>/* user 22-23.12: deri me 31 janar 2027 pamja e pare eshte dimerore (bore + bredh); prej ores 16:00 deri ne 7:00 hapet ne mbremje. Nga 1 shkurti kthehet vetvetiu vera. Prove: ?nate / ?dite */
 window.ZR_DIMER=Date.now()<new Date(2027,1,1).getTime();
-(function(){var p=matchMedia('(max-aspect-ratio: 9/10)').matches,l=document.createElement('link');l.rel='preload';l.as='image';l.href=ZR_DIMER?(p?'media/hero_wide_dimer.jpg':'img/hero_dimer2.jpg'):(p?'media/hero_wide.jpg?v=2112b':'img/hero.jpg?v=2112b');document.head.appendChild(l)})();</script>
-<link rel="modulepreload" href="app.js?v=o2112t">
+window.ZR_NATE=ZR_DIMER&&(/[?&]nate\b/.test(location.search)||(!/[?&]dite\b/.test(location.search)&&(function(h){return h>=16||h<7})(new Date().getHours())));
+window.ZR_FOTO=ZR_DIMER?(ZR_NATE?['img/hero_nate2.jpg','img/hero_p_nate2.jpg','media/hero_wide_nate2.jpg']:['img/hero_dimer3.jpg','img/hero_p_dimer3.jpg','media/hero_wide_dimer2.jpg']):['img/hero.jpg?v=2112b','img/hero_p.jpg?v=2112b','media/hero_wide.jpg?v=2112b'];
+(function(){var p=matchMedia('(max-aspect-ratio: 9/10)').matches,l=document.createElement('link');l.rel='preload';l.as='image';l.href=ZR_FOTO[p?2:0];document.head.appendChild(l)})();</script>
+<link rel="modulepreload" href="app.js?v=o2112u">
 <link rel="modulepreload" href="i18n.js?v=lux0812b">
 <link rel="preload" href="data/units.json" as="fetch" crossorigin>
 <link rel="preload" href="data/hero_floors.json?v=0812" as="fetch" crossorigin>
@@ -102,13 +104,14 @@ button{font:inherit;cursor:pointer}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,14,26,.55) 0,rgba(8,14,26,0) 22%,rgba(8,14,26,0) 62%,rgba(8,14,26,.62) 100%)}
 .veil{position:absolute;inset:0;background:var(--navy);opacity:0;pointer-events:none;transition:opacity .6s .55s}
 .tower.diving .veil{opacity:1}
-.tower .intro,.tower .picker,.tower .hint{transition:opacity .45s ease}
-.tower.leaving .intro,.tower.leaving .picker,.tower.leaving .fcard,.tower.leaving .hint{opacity:0!important;pointer-events:none!important;transition:opacity .28s ease}
-.intro{position:absolute;left:max(3vw,16px);bottom:clamp(18px,3.4vh,40px);max-width:min(620px,60vw);pointer-events:none}
-.intro h1{font-size:clamp(38px,3.6vw,56px);white-space:nowrap}
-.intro p{margin:6px 0 12px;font-size:16px;opacity:.92;max-width:52ch}
-.facts{display:flex;flex-wrap:wrap;gap:8px}
-.facts span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(11,20,36,.7);border:1px solid rgba(255,255,255,.18)}
+.tower .intro,.tower .heroGo,.tower .picker,.tower .hint{transition:opacity .45s ease}
+.tower.leaving .intro,.tower.leaving .heroGo,.tower.leaving .picker,.tower.leaving .fcard,.tower.leaving .hint{opacity:0!important;pointer-events:none!important;transition:opacity .28s ease}
+.intro{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(14px,2.6vh,30px);width:max-content;max-width:min(620px,46vw);text-align:center;pointer-events:none;text-shadow:0 1px 14px rgba(6,12,24,.75)}
+.heroGo{position:absolute;left:max(3vw,16px);bottom:clamp(8px,1.3vh,16px);min-height:38px;padding-top:7px;padding-bottom:7px}
+.intro h1{font-size:clamp(24px,1.9vw,32px);white-space:nowrap}
+.intro p{margin:3px 0 9px;font-size:14px;opacity:.92}
+.facts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.facts span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;text-shadow:none;background:rgba(11,20,36,.55);border:1px solid rgba(255,255,255,.18)}
 .introRow{display:flex;gap:16px;align-items:center;margin-top:12px;flex-wrap:wrap}
 .btn3d{pointer-events:auto}
 .introRow .hint{margin-top:0}
@@ -507,9 +510,9 @@ body.panelpage{background:#0e182a}
  .picker ul{display:flex;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory}
  .picker li{flex:none;scroll-snap-align:start}
  .picker li button{flex-direction:column;align-items:flex-start;gap:0;padding:8px 12px;min-width:92px;background:rgba(255,255,255,.07)}
- .intro{bottom:92px;right:14px;max-width:none}
+ .intro{bottom:92px;max-width:94vw}.heroGo{bottom:150px}
  .tower.portrait .picker{bottom:calc(10px + env(safe-area-inset-bottom))}
- .intro h1{font-size:34px}.intro p{font-size:14px;margin:4px 0 0}.facts,.hint{display:none}
+ .intro h1{font-size:24px}.intro p{font-size:13px;margin:2px 0 0}.facts,.hint{display:none}
  .btn3d{min-height:38px;font-size:13px}.introRow{margin-top:10px}
  .sitehint{top:64px;font-size:12px}.sitebar{bottom:12px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;left:12px;right:12px;transform:none;max-width:none;width:auto}.sitebar button{min-height:36px;padding:0 11px;font-size:12px;flex:none}
  .feats{grid-template-columns:minmax(0,1fr)}
@@ -524,7 +527,7 @@ body.panelpage{background:#0e182a}
  .disc{display:none}
 }
 /* user 08.12: phones held upright: the photo fills the screen, no title text; the floor is chosen with one of four pickers (.mv1-.mv4) */
-.tower.portrait .intro,.tower.portrait .picker,.tower.portrait .fcard{display:none!important}
+.tower.portrait .intro,.tower.portrait .heroGo,.tower.portrait .picker,.tower.portrait .fcard{display:none!important}
 .tower.portrait .shade{background:linear-gradient(180deg,rgba(8,14,26,.5) 0,rgba(8,14,26,0) 15%,rgba(8,14,26,0) 72%,rgba(8,14,26,.5) 100%)}
 .mui{display:none}
 .tower.portrait .mui{display:block;position:absolute;inset:0;pointer-events:none;z-index:5}
@@ -578,7 +581,7 @@ body.panelpage{background:#0e182a}
  .picker ul{display:flex;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory}
  .picker li{flex:none;scroll-snap-align:start}
  .picker li button{flex-direction:column;align-items:flex-start;gap:0;padding:6px 10px;min-width:84px;min-height:0;background:rgba(255,255,255,.07)}
- .intro{bottom:12px;max-width:38vw}.intro h1{font-size:28px}.intro p,.facts,.hint{display:none}
+ .intro{display:none}.heroGo{bottom:14px}.intro p,.facts,.hint{display:none}
  .fpanel,.upanel{max-height:calc(100% - 70px)}
 }
 @media (max-width:700px){
@@ -739,7 +742,7 @@ body.exopen .cmpbar{top:76px}
     <div class="stage-in" id="stageIn">
       <img id="heroWide" alt="" aria-hidden="true" decoding="async" hidden>
       <picture><source id="heroSrc" media="(max-aspect-ratio: 9/10)"><img id="heroImg" alt="Zenit Rezidence, pamje nga rruga" width="1920" height="1080"></picture>
-      <script>(function(){var s=document.getElementById('heroSrc'),i=document.getElementById('heroImg'),d=window.ZR_DIMER;function set(d){s.srcset=d?'img/hero_p_dimer2.jpg':'img/hero_p.jpg?v=2112b';i.src=d?'img/hero_dimer2.jpg':'img/hero.jpg?v=2112b'}if(d)i.onerror=function(){i.onerror=null;set(false)};set(d)})();</script>
+      <script>(function(){var s=document.getElementById('heroSrc'),i=document.getElementById('heroImg'),F=window.ZR_FOTO;function set(a,b){s.srcset=b;i.src=a}if(window.ZR_DIMER)i.onerror=function(){i.onerror=null;set('img/hero.jpg?v=2112b','img/hero_p.jpg?v=2112b')};set(F[0],F[1])})();</script>
       <video id="heroLive" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video>
       <svg id="ov" viewBox="0 0 1920 1080" aria-label="Katet e Objektit 1"></svg>
     </div>
@@ -751,8 +754,8 @@ body.exopen .cmpbar{top:76px}
     <h1>Zenit Rezidence</h1>
     <p data-t="heroSub">Banesa moderne në Malishevë. Zgjidh katin direkt në ndërtesë.</p>
     <div class="facts"><span data-t="f1">Objekti 1 · B+P+9+PH</span><span data-t="f2">50 banesa</span><span data-t="f3">10 lokale</span><span data-t="f4">Parking nëntokësor</span></div>
-    <div class="introRow"><a class="btn pri btn3d" href="#maketa" data-t="heroBtn">Shiko maketën 3D</a><div class="hint"><i></i><span data-t="hint">Kalo mbi ndërtesë dhe zgjidh një kat</span></div></div>
   </div>
+  <a class="btn pri btn3d heroGo" href="#maketa" data-t="heroBtn">Shiko maketën 3D</a>
   <aside class="picker" aria-label="Katet"><h3 data-t="pickFloor">Zgjidh katin</h3><ul id="pickList"></ul></aside>
   <div class="fcard" id="fcard" role="status"></div>
 </section>
@@ -981,6 +984,6 @@ body.exopen .cmpbar{top:76px}
   g.addEventListener('click',function(e){if(e.target===g)close();});
   setTimeout(function(){document.body.appendChild(g);requestAnimationFrame(function(){g.classList.add('on');});},2600);
 }catch(e){}})();</script>
-<script type="module" src="app.js?v=o2112t"></script>
+<script type="module" src="app.js?v=o2112u"></script>
 </body>
 </html>
