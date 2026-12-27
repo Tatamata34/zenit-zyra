@@ -34,9 +34,9 @@ window.ZR_DIMER=Date.now()<new Date(2027,1,1).getTime();
 window.ZR_NATE=ZR_DIMER&&(/[?&]nate\b/.test(location.search)||(!/[?&]dite\b/.test(location.search)&&(function(h){return h>=16||h<7})(new Date().getHours())));
 window.ZR_FOTO=ZR_DIMER?(ZR_NATE?['img/hero_nate2.jpg','img/hero_p_nate2.jpg','media/hero_wide_nate2.jpg']:['img/hero_dimer3.jpg','img/hero_p_dimer3.jpg','media/hero_wide_dimer2.jpg']):['img/hero.jpg?v=2112b','img/hero_p.jpg?v=2112b','media/hero_wide.jpg?v=2112b'];
 (function(){var p=matchMedia('(max-aspect-ratio: 9/10)').matches,l=document.createElement('link');l.rel='preload';l.as='image';l.href=ZR_FOTO[p?2:0];document.head.appendChild(l)})();</script>
-<link rel="modulepreload" href="app.js?v=o2112u">
-<link rel="modulepreload" href="i18n.js?v=lux0812b">
-<link rel="preload" href="data/units.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="app.js?v=kat2712">
+<link rel="modulepreload" href="i18n.js?v=kat2712">
+<link rel="preload" href="data/units.json?v=kat2712" as="fetch" crossorigin>
 <link rel="preload" href="data/hero_floors.json?v=0812" as="fetch" crossorigin>
 <style>
 /* VOICE: calm, premium real-estate showroom — few words, lots of air, like the reference video.
@@ -753,7 +753,7 @@ body.exopen .cmpbar{top:76px}
   <div class="intro">
     <h1>Zenit Rezidence</h1>
     <p data-t="heroSub">Banesa moderne në Malishevë. Zgjidh katin direkt në ndërtesë.</p>
-    <div class="facts"><span data-t="f1">Objekti 1 · B+P+9+PH</span><span data-t="f2">50 banesa</span><span data-t="f3">10 lokale</span><span data-t="f4">Parking nëntokësor</span></div>
+    <div class="facts"><span data-t="f1">Objekti 1 · B+P+9+PH</span><span data-t="f2">48 banesa</span><span data-t="f3">10 lokale</span><span data-t="f4">Parking nëntokësor</span></div>
   </div>
   <a class="btn pri btn3d heroGo" href="#maketa" data-t="heroBtn">Shiko maketën 3D</a>
   <aside class="picker" aria-label="Katet"><h3 data-t="pickFloor">Zgjidh katin</h3><ul id="pickList"></ul></aside>
@@ -765,9 +765,9 @@ body.exopen .cmpbar{top:76px}
     <div>
       <div class="eyebrow" data-t="projEye">Projekti</div>
       <h2 data-t="projTitle">Jeto me standarde moderne</h2>
-      <p class="lead" data-t="projLead">Kompleks banimi dhe afarist me katër objekte në qendër të Malishevës, pranë stacionit të autobusëve. Objekti 1 ka lokale në përdhesë dhe në katin e parë, tetë kate banimi dhe penthouse me tarraca.</p>
+      <p class="lead" data-t="projLead">Kompleks banimi dhe afarist me katër objekte në Malishevë, pranë stacionit të autobusëve. Objekti 1 ka dy nivele lokalesh, tetë kate banimi dhe penthouse me tarraca.</p>
       <div class="stats">
-        <div><b>50</b><span data-t="s1">banesa në Objektin 1</span></div>
+        <div><b>48</b><span data-t="s1">banesa në Objektin 1</span></div>
         <div><b>10</b><span data-t="s2">lokale afariste</span></div>
         <div><b>61–193</b><span data-t="s3">m² për banesë</span></div>
         <div><b>28 + 15</b><span data-t="s4">parkingje + depo në bodrum</span></div>
@@ -935,6 +935,9 @@ body.exopen .cmpbar{top:76px}
     <label><span data-t="calcYearsMax">Periudha maksimale (vite)</span><input type="number" id="oYears" min="1" max="30" step="1" inputmode="numeric"></label>
     <label><span data-t="calcRate">Interesi vjetor (%)</span><input type="number" id="oRate" min="0" max="20" step="0.1" inputmode="decimal"></label>
   </div>
+  <h4>Mobilimi i banesave</h4>
+  <p class="ohelp">Ndërron mobilimin në 3D dhe në turet 360 njëherësh. Mobilimi i vjetër nuk fshihet kurrë dhe kthehet me një klikim.</p>
+  <div class="opre" role="group" aria-label="Mobilimi" style="grid-template-columns:1fr 1fr"><button data-furn="1"><b>I vjetër</b><small>Si deri tani</small></button><button data-furn="2"><b>I ri</b><small>Luksoz, me tavan të ulur</small></button></div>
   <h4>Mjetet e tjera</h4>
   <p class="ohelp">Pemët, bimët, lojërat për fëmijë, ndriçuesit dhe vendet e parkimit i lëviz, i rrotullon, i shton ose i fshin në pamjen 3D. Mobiljet e banesave i rregullon kur hap një banesë dhe shtyp <b>✎ Redakto</b> poshtë djathtas.</p>
   <button class="ebtn obig" id="oEdSite">✎ Rregullo oborrin në 3D</button>
@@ -984,6 +987,6 @@ body.exopen .cmpbar{top:76px}
   g.addEventListener('click',function(e){if(e.target===g)close();});
   setTimeout(function(){document.body.appendChild(g);requestAnimationFrame(function(){g.classList.add('on');});},2600);
 }catch(e){}})();</script>
-<script type="module" src="app.js?v=o2112u"></script>
+<script type="module" src="app.js?v=kat2712"></script>
 </body>
 </html>

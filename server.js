@@ -8,13 +8,19 @@ const COMPRESS=new Set(['.html','.js','.mjs','.css','.json','.svg','.map','.wasm
 const cache=new Map();
 function pickEnc(h){h=h||'';if(/\bbr\b/.test(h))return'br';if(/\bgzip\b/.test(h))return'gzip';return null;}
 const OK={free:1,res:1,sold:1};
-function readStatus(){ try{ return JSON.parse(fs.readFileSync(STATUS,'utf8')); }catch(e){ return {units:{},updated:0}; } }
+// ---- floor numbering of 27.12.2026: homes start at floor 1 (old 2.x -> 1.x ... old 9.x -> 8.x); on the new floors 2 and 4 only .1 and .2 are still the same flat ----
+const NUM=2, FIXED={'2.1':'sold','2.2':'sold','2.3':'sold','2.4':'free','2.5':'free','4.3':'free','4.4':'free','4.5':'free'};
+function newId(id){ const m=/^([2-9])\.([1-6])$/.exec(id); if(!m) return id; const f=+m[1]-1; return (f===2||f===4)&&+m[2]>2?null:f+'.'+m[2]; }
+function toNew(units){ const o={}; for(const k in units){ const n=newId(k); if(n) o[n]=units[k]; } return Object.assign(o,FIXED); }
+try{ const d=JSON.parse(fs.readFileSync(STATUS,'utf8')); if(d.num!==NUM){ fs.writeFileSync(p.join(DATA,'status_para_27_12.json'),JSON.stringify(d)); fs.writeFileSync(STATUS,JSON.stringify({units:toNew(d.units||{}),updated:Date.now(),num:NUM})); } }catch(e){}
+function readStatus(){ try{ return JSON.parse(fs.readFileSync(STATUS,'utf8')); }catch(e){ return {units:Object.assign({},FIXED),updated:0,num:NUM}; } }
 // ---- visit statistics (private; IPs kept only for the owner's protected stats page) ----
 const STATS=p.join(DATA,'stats.json');
 let stats; try{ stats=JSON.parse(fs.readFileSync(STATS,'utf8')); }catch(e){ stats=null; }
 if(!stats||typeof stats!=='object') stats={visits:0,days:{},apts:{},since:Date.now()};
 stats.days=stats.days||{}; stats.apts=stats.apts||{}; stats.ips=stats.ips||{};
 let statsDirty=false;
+if(stats.num!==NUM){ try{ if(fs.existsSync(STATS)) fs.copyFileSync(STATS,p.join(DATA,'stats_para_27_12.json')); }catch(e){} const mv=(a)=>{ const o={}; for(const k in a||{}){ const n=newId(k)||('i vjeter '+k); o[n]=(o[n]||0)+a[k]; } return o; }; stats.apts=mv(stats.apts); for(const ip in stats.ips) stats.ips[ip].apts=mv(stats.ips[ip].apts); stats.num=NUM; statsDirty=true; }
 function flushStats(){ if(!statsDirty)return; statsDirty=false; try{ fs.mkdirSync(DATA,{recursive:true}); fs.writeFileSync(STATS,JSON.stringify(stats)); }catch(e){} }
 function today(){ return new Date().toISOString().slice(0,10); }
 function clientIP(req){ const xf=(req.headers['x-forwarded-for']||'').split(',')[0].trim(); return (xf||req.socket.remoteAddress||'').replace(/^::ffff:/,'') || '?'; }
@@ -43,7 +49,8 @@ const srv=http.createServer((req,res)=>{try{
         const j=JSON.parse(body||'{}'); const inU=(j&&j.units)||{}; const u2={};
         for(const k in inU){ if(OK[inU[k]]) u2[k]=inU[k]; }
         try{ fs.mkdirSync(DATA,{recursive:true}); }catch(e){}
-        fs.writeFileSync(STATUS, JSON.stringify({units:u2,updated:Date.now()}));
+        // a program that does not send num:2 still uses the old floor numbers
+        fs.writeFileSync(STATUS, JSON.stringify({units:+j.num===NUM?u2:toNew(u2),updated:Date.now(),num:NUM}));
         res.writeHead(200,{'Content-Type':'application/json'}); res.end('{"ok":true,"n":'+Object.keys(u2).length+'}');
       }catch(e){ res.writeHead(400); res.end('{"ok":false}'); } });
       return;
